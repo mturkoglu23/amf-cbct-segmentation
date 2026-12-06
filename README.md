@@ -11,7 +11,15 @@ The proposed framework combines two nnU-Net 3D networks with an anatomical gate 
    - **Consensus components:** both networks ≥ 0.5; these are accepted.
    - **Disagreement components:** accepted or rejected by a random-forest arbiter (500 trees, 14 component features) trained on out-of-fold candidates.
 
-**Data, annotations and trained weights are not included.** The CBCT scans are patient data and cannot be shared publicly. Patients are referred to in the code only by pseudonymous study codes (`hasta_001` … `hasta_050`).
+**Data, annotations and trained weights are not included** (see *Data availability* below). Patients are referred to in the code only by pseudonymous study codes (`hasta_001` … `hasta_050`).
+
+## Pre-registered protocol
+
+`protocol/PROTOKOL.md` (in Turkish) contains the experimental protocol, fixed before the first training run, and the dated change log. The change log records every decision, deviation and additional analysis, including the pre-registration of the locked test procedure before the test set was opened.
+
+## Data availability
+
+The CBCT dataset and annotations are not included. After acceptance of the manuscript, the dataset will be made available through this repository upon reasonable request.
 
 ## Requirements
 
