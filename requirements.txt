@@ -1,0 +1,12 @@
+# Versions used in the study (Python 3.11, CUDA 12.8)
+torch==2.8.0
+nnunetv2==2.8.1
+monai==1.6.1
+segmentation-models-pytorch==0.6.0
+scikit-learn==1.9.1
+scipy==1.17.1
+SimpleITK==2.5.7
+numpy
+pandas
+matplotlib
+markdown
