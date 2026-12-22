@@ -36,24 +36,27 @@ for blk in re.split(r"\n(?=\*\*Fig\. )", lejant.split("\n", 1)[1].strip()):
 # ---------- ilk atıf paragrafının arkasına yerleştir ----------
 paras = govde.split("\n\n"); ek_sonra = {i: [] for i in range(len(paras))}
 def ilk(desen):
+    # (paragraf indeksi, paragraf içindeki ilk atıf konumu); aynı paragraftaki öğeler atıf sırasıyla yerleşir
     for i, p in enumerate(paras):
-        if not p.lstrip().startswith("#") and re.search(desen, p): return i
-    return None
+        m = None if p.lstrip().startswith("#") else re.search(desen, p)
+        if m: return i, m.start()
+    return None, 0
 yerlesim = []
 for k in TB:                       # Table 1, 2, 3, 4a, 4b, 5, 6a, 6b
     num, harf = re.match(r"(\d+)([a-z]?)", k).groups()
     desen = rf"Tables? {num}{harf}\b" if harf else rf"Tables? {num}(?![0-9])"
-    i = ilk(desen)
-    if i is None and harf: i = ilk(rf"Tables? {num}[a-z]?\b")
-    yerlesim.append((i, f"T{k}", TB[k]))
+    i, pos = ilk(desen)
+    if i is None and harf: i, pos = ilk(rf"Tables? {num}[a-z]?\b")
+    yerlesim.append((i, pos, f"T{k}", TB[k]))
 for n in sorted(FB):
-    i = ilk(rf"Figs?\. {n}\b"); yerlesim.append((i, f"F{n}", FB[n]))
-eksik = [ad for i, ad, _ in yerlesim if i is None]
+    i, pos = ilk(rf"Figs?\. {n}\b"); yerlesim.append((i, pos, f"F{n}", FB[n]))
+eksik = [ad for i, _, ad, _ in yerlesim if i is None]
 if eksik: raise SystemExit("Metinde atfı bulunamayan öğeler: " + ", ".join(eksik))
-for i, ad, blk in sorted(yerlesim, key=lambda t: (t[0], t[1])): ek_sonra[i].append(blk)
+yerlesim.sort(key=lambda t: (t[0], t[1]))
+for i, _, ad, blk in yerlesim: ek_sonra[i].append(blk)
 govde = "\n\n".join(p + "".join("\n\n" + b for b in ek_sonra[i]) for i, p in enumerate(paras))
 ana = govde + "\n\n" + kaynak
-print("Yerleşim:", ", ".join(f"{ad}→paragraf {i}" for i, ad, _ in sorted(yerlesim, key=lambda t: t[1])))
+print("Yerleşim:", ", ".join(f"{ad}→paragraf {i}" for i, _, ad, _ in yerlesim))
 
 # ---------- denklemler ----------
 pA, pM, qC, qA = "<i>p</i><sup>A</sup><sub>AMF</sub>", "<i>p</i><sup>A</sup><sub>MF</sub>", "<i>q</i><sup>B</sup><sub>cx</sub>", "<i>q</i><sup>B</sup><sub>AMF</sub>"
@@ -83,7 +86,7 @@ def tex(s):
 def isle(t):
     t = re.sub(r"\$\$\s*(.+?)\s*\$\$", disp, t, flags=re.S)
     t = re.sub(r"\$([^$\n]+?)\$", lambda mt: tex(mt.group(1)), t)
-    t = re.sub(r"\[(VALUE NEEDED|AUTHOR DECISION|AUTHOR CHECK)([^\]]*)\]", r'<span class="ph">[\1\2]</span>', t)
+    t = re.sub(r"\[(VALUE NEEDED|AUTHOR DECISION|AUTHOR CHECK|EKSİK)([^\]]*)\]", r'<span class="ph">[\1\2]</span>', t)
     return markdown.markdown(t, extensions=["tables", "extra", "sane_lists"])
 
 css = """body{font-family:'Times New Roman';font-size:12pt;line-height:1.5}

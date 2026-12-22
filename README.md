@@ -41,6 +41,7 @@ Python 3.11, CUDA 12.8 and the package versions listed in `requirements.txt` (nn
 | `F4K` | A-G (ablation) |
 | `F5` / `F14` | MIL-trained region-based network / MIL-B (pre-registered alternative configuration) |
 | `M1`, `M2`, `M8` | nnU-Net 2D, nnU-Net 3D, nnU-Net ResEnc-M (references) |
+| `F1`–`F13` (exploratory candidates) | `C1`–`C13` in Supplementary Table S1 |
 
 ## Main scripts (in `code/`)
 
@@ -57,7 +58,8 @@ Python 3.11, CUDA 12.8 and the package versions listed in `requirements.txt` (nn
 | Locked test inference and analysis | `44_kilitli_test.sh`, `45_kilitli_test_hat.py` |
 | Training stability analysis | `46_egitim_kararliligi.py` |
 | Post hoc and reviewer analyses | `48_`, `50_`, `56_`, `57_`, `58_`, `59_` |
-| Tables, figures and manuscript export | `47_`, `49_`, `51_`–`55_`, `60_`, `61_` |
+| Tables, figures and manuscript export | `47_`, `49_`, `51_`–`55_`, `60_`–`62_` |
+| Post hoc small-component sensitivity analysis | `63_` |
 
 ## License
 
