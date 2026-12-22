@@ -25,11 +25,11 @@ TB = {}
 for blk in re.split(r"\n(?=\*\*Table )", tablolar.split("\n", 1)[1].strip()):
     k = re.match(r"\*\*Table (\w+)\.", blk).group(1); TB[k] = blk.strip()
 # şekil blokları
-FIG = {1: "Fig1_problem_schematic.png", 2: "Fig2_framework.png", 3: "Fig3_paired_dice_cv.png",
-       4: "Fig4_training_curves.png", 5: "Fig5_locked_test.png", 6: "Fig6_qualitative.png"}
+FIG = {1: "Fig1_problem_schematic.png", 2: "Fig2_dataset.png", 3: "Fig2_framework.png", 4: "Fig3_paired_dice_cv.png",
+       5: "Fig4_training_curves.png", 6: "Fig5_locked_test.png", 7: "Fig6_qualitative.png"}
 FB = {}
 for blk in re.split(r"\n(?=\*\*Fig\. )", lejant.split("\n", 1)[1].strip()):
-    n = int(re.match(r"\*\*Fig\. (\d)\.", blk).group(1))
+    n = int(re.match(r"\*\*Fig\. (\d+)\.", blk).group(1))
     p = os.path.join(M, "sekiller", FIG[n]).replace("\\", "/")
     FB[n] = f'<p class="fig"><img src="file:///{p}" width="620"></p>\n\n{blk.strip()}'
 
@@ -79,6 +79,9 @@ def tex(s):
         s = re.sub(r"\^\{([^{}]*)\}", r"<sup>\1</sup>", s); s = re.sub(r"_\{([^{}]*)\}", r"<sub>\1</sub>", s)
     s = re.sub(r"\^(\w)", r"<sup>\1</sup>", s); s = re.sub(r"_(\w)", r"<sub>\1</sub>", s)
     s = re.sub(r"(?<![<\w/])([A-Za-z])(?![\w>])", r"<i>\1</i>", s)
+    # ağ üst simgeleri (A, B) ayrık denklemlerle tutarlı olarak dik yazılır; F1 ve 2D gibi gösterimler italik değişkenle
+    s = s.replace("<sup><i>A</i></sup>", "<sup>A</sup>").replace("<sup><i>B</i></sup>", "<sup>B</sup>")
+    s = re.sub(r"^F1<sub>", "<i>F</i>1<sub>", s); s = re.sub(r"(?<![\w>])2D(?![\w<])", "2<i>D</i>", s)
     if s.strip() == "FP": s = "<i>FP</i>"
     if re.fullmatch(r"[\d<>/sup\-]+", s): s = s.replace("-", "−")
     if "\\" in s: raise SystemExit("Dönüştürülemeyen satır içi LaTeX: " + s)
@@ -86,7 +89,7 @@ def tex(s):
 def isle(t):
     t = re.sub(r"\$\$\s*(.+?)\s*\$\$", disp, t, flags=re.S)
     t = re.sub(r"\$([^$\n]+?)\$", lambda mt: tex(mt.group(1)), t)
-    t = re.sub(r"\[(VALUE NEEDED|AUTHOR DECISION|AUTHOR CHECK|EKSİK)([^\]]*)\]", r'<span class="ph">[\1\2]</span>', t)
+    t = re.sub(r"\[(VALUE NEEDED|AUTHOR DECISION|AUTHOR CHECK|EKSİK|Hocam)([^\]]*)\]", r'<span class="ph">[\1\2]</span>', t)
     return markdown.markdown(t, extensions=["tables", "extra", "sane_lists"])
 
 css = """body{font-family:'Times New Roman';font-size:12pt;line-height:1.5}

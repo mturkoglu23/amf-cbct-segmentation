@@ -13,9 +13,9 @@ The proposed framework combines two nnU-Net 3D networks with an anatomical gate 
 
 **Data, annotations and trained weights are not included** (see *Data availability* below). Patients are referred to in the code only by pseudonymous study codes (`hasta_001` … `hasta_050`).
 
-## Pre-registered protocol
+## Pre-specified protocol
 
-`protocol/PROTOKOL.md` (in Turkish) contains the experimental protocol, fixed before the first training run, and the dated change log. The change log records every decision, deviation and additional analysis, including the pre-registration of the locked test procedure before the test set was opened.
+`protocol/PROTOKOL.md` (in Turkish) contains the experimental protocol, fixed before the first training run, and the dated change log. The change log records every decision, deviation and additional analysis, including the pre-specification of the locked test procedure before the test set was opened.
 
 ## Data availability
 
@@ -39,7 +39,7 @@ Python 3.11, CUDA 12.8 and the package versions listed in `requirements.txt` (nn
 | `F8` | Fusion-G (ablation) |
 | `F13U` | Consensus (ablation) |
 | `F4K` | A-G (ablation) |
-| `F5` / `F14` | MIL-trained region-based network / MIL-B (pre-registered alternative configuration) |
+| `F5` / `F14` | MIL-trained region-based network / MIL-B (pre-specified alternative configuration) |
 | `M1`, `M2`, `M8` | nnU-Net 2D, nnU-Net 3D, nnU-Net ResEnc-M (references) |
 | `F1`–`F13` (exploratory candidates) | `C1`–`C13` in Supplementary Table S1 |
 
@@ -58,7 +58,7 @@ Python 3.11, CUDA 12.8 and the package versions listed in `requirements.txt` (nn
 | Locked test inference and analysis | `44_kilitli_test.sh`, `45_kilitli_test_hat.py` |
 | Training stability analysis | `46_egitim_kararliligi.py` |
 | Post hoc and reviewer analyses | `48_`, `50_`, `56_`, `57_`, `58_`, `59_` |
-| Tables, figures and manuscript export | `47_`, `49_`, `51_`–`55_`, `60_`–`62_` |
+| Tables, figures and manuscript export | `47_`, `49_`, `51_`–`55_`, `60_`–`62_`, `64_` (dataset overview figure) |
 | Post hoc small-component sensitivity analysis | `63_` |
 
 ## License
